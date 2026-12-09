@@ -2,6 +2,8 @@
 title: "How to Set a Weight Loss Goal You'll Actually Hit"
 date: "2026-09-15"
 excerpt: "\"I want to lose weight\" is not a goal — it has no number, no deadline, and no way to tell whether you are on track. Here is how to set one properly, and why the number you pick matters less than the date."
+seoTitle: "How to Set a Realistic Weight Loss Goal"
+seoDescription: "How to set a realistic weight loss goal you will actually hit: picking the number, setting the deadline, and tracking whether you are on course each week."
 tags: ["Fat Loss", "Goals", "Mindset"]
 bucket: "CONSULT"
 cover: "/images/blog/setting-a-weight-loss-goal.jpg"

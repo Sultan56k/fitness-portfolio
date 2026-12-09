@@ -2,6 +2,8 @@
 title: "How to Read a Nutrition Label Like a Coach (Not Like an Ad)"
 date: "2026-09-04"
 excerpt: "The front of the packet is marketing. The back is data. Here is how to read the panel in ten seconds, and the four tricks that make unhealthy products look healthy."
+seoTitle: "How to Read a Nutrition Label in 10 Seconds"
+seoDescription: "Learn to read a nutrition label in ten seconds, and spot the four packaging tricks that make unhealthy food look healthy. A coach's practical guide."
 tags: ["Nutrition", "Labels", "Fat Loss"]
 bucket: "DIET"
 cover: "/images/blog/reading-nutrition-label.jpg"

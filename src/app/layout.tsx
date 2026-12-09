@@ -23,7 +23,20 @@ const inter = Inter({
   display: "swap",
 });
 
-const pageTitle = `${siteConfig.brand.name} | Fitness Coach & Nutrition Specialist`;
+/**
+ * Homepage title. Leads with the search phrase rather than the brand: the brand
+ * name earns no clicks from people who have not heard of it yet, and that is
+ * everyone a new site is trying to reach.
+ */
+const pageTitle = siteConfig.seo.homeTitle;
+const pageDescription = siteConfig.seo.homeDescription;
+
+/**
+ * Search-engine ownership tokens, read from env so they are set per deploy
+ * rather than committed. Unset in dev, so no empty meta tags are emitted.
+ */
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.brand.url),
@@ -36,18 +49,10 @@ export const metadata: Metadata = {
      */
     template: `%s | ${siteConfig.brand.name}`,
   },
-  description: siteConfig.brand.description,
-  keywords: [
-    "fitness coach",
-    "personal trainer",
-    "nutrition specialist",
-    "diet plans",
-    "online fitness classes",
-    "strength training",
-    "fitness app",
-    "BMI calculator app",
-    "calorie tracker",
-  ],
+  description: pageDescription,
+  // Google ignores this tag; Bing and smaller engines still read it.
+  keywords: [...siteConfig.seo.keywords],
+  applicationName: siteConfig.brand.name,
   /**
    * Canonical for the homepage. Inherited by any page that does not set its
    * own, which prevents the same content being indexed under both a bare and
@@ -61,6 +66,10 @@ export const metadata: Metadata = {
   creator: siteConfig.brand.name,
   publisher: siteConfig.brand.name,
   category: "Health & Fitness",
+  verification: {
+    ...(googleVerification ? { google: googleVerification } : {}),
+    ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+  },
   /**
    * Disables automatic phone-number detection on iOS, which otherwise rewrites
    * digit strings in body copy (prices, rep ranges) as tel: links.
@@ -70,8 +79,9 @@ export const metadata: Metadata = {
     type: "website",
     url: siteConfig.brand.url,
     title: pageTitle,
-    description: siteConfig.brand.description,
+    description: pageDescription,
     siteName: siteConfig.brand.name,
+    locale: "en_PK",
     images: [
       {
         url: "/opengraph-image",
@@ -84,7 +94,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: pageTitle,
-    description: siteConfig.brand.description,
+    description: pageDescription,
     images: ["/opengraph-image"],
   },
   robots: {
@@ -176,7 +186,24 @@ const jsonLd = {
   description: siteConfig.brand.description,
   url: siteConfig.brand.url,
   email: siteConfig.brand.email,
+  // A real photo of the person is one of the stronger entity signals Google
+  // uses to tie a name to a knowledge-panel candidate.
+  image: `${siteConfig.brand.url}/images/trainer.jpg`,
   jobTitle: "Fitness Coach & Nutrition Specialist",
+  hasOccupation: {
+    "@type": "Occupation",
+    name: "Fitness Coach & Nutrition Specialist",
+    occupationLocation: {
+      "@type": "Country",
+      name: siteConfig.brand.countryName,
+    },
+  },
+  nationality: { "@type": "Country", name: siteConfig.brand.countryName },
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: siteConfig.brand.country,
+  },
+  telephone: `+${siteConfig.social.whatsapp.number}`,
   sameAs: [siteConfig.social.instagram],
   knowsAbout: [...siteConfig.expertise],
   // Ties the app entity above back to the trainer, so the two nodes are
@@ -189,6 +216,10 @@ const jsonLd = {
         "@type": "Service",
         name: service.title,
         description: service.description,
+        serviceType: service.title,
+        // Delivered online, so served nationally rather than tied to a city.
+        areaServed: { "@type": "Country", name: siteConfig.brand.countryName },
+        provider: { "@id": `${siteConfig.brand.url}/#person` },
       },
     })),
     // Priced plans carry a priceSpecification so they are eligible for

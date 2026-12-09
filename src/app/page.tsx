@@ -9,6 +9,7 @@ import { Booking } from "@/components/sections/Booking";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FAQ } from "@/components/sections/FAQ";
 import { Contact } from "@/components/sections/Contact";
+import { LatestPosts } from "@/components/sections/LatestPosts";
 import { SectionTracker } from "@/components/analytics/SectionTracker";
 
 /**
@@ -54,6 +55,12 @@ export default function Home() {
       </SectionTracker>
       <SectionTracker section="testimonials">
         <Testimonials />
+      </SectionTracker>
+      {/* After the proof, before objections: a visitor still weighing it up
+          gets free value to read, and the homepage's authority reaches the
+          newest articles. */}
+      <SectionTracker section="latest_posts">
+        <LatestPosts />
       </SectionTracker>
       <SectionTracker section="faq">
         <FAQ />

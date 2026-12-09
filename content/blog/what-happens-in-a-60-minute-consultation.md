@@ -2,6 +2,8 @@
 title: "What Happens in a 60-Minute Consultation (And Who It's For)"
 date: "2026-09-10"
 excerpt: "An hour is enough to work out why your progress stalled and what to do about it. Here is exactly how that hour is spent, what you leave with, and when a shorter session would serve you better."
+seoTitle: "Fitness Consultation: What Happens in 60 Min"
+seoDescription: "What happens in a 60-minute online fitness consultation: how the hour is spent, what you leave with, and when a shorter session would serve you better."
 tags: ["Coaching", "Consultancy"]
 bucket: "CONSULT"
 cover: "/images/blog/online-fitness-consultation-call.jpg"

@@ -160,29 +160,37 @@ export function Hero() {
             transformOrigin: "center top",
           }}
         >
-          <motion.p
-            className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent-lime"
-            initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {/* Rule that draws itself out from the left, anchoring the eyebrow. */}
+          {/*
+            The page's only H1. It carries two lines: the keyword line (what
+            the site is, in the words people search) and the brand tagline
+            (why it matters). A tagline alone gave Google an H1 with no
+            relevant terms in it.
+          */}
+          <h1 id="hero-heading">
             <motion.span
-              className="inline-block h-px bg-accent-lime/60"
-              initial={{ width: 0 }}
-              animate={{ width: 40 }}
-              transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              aria-hidden="true"
-            />
-            Fitness · Health · Nutrition
-          </motion.p>
+              className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent-lime"
+              initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {/* Rule that draws itself out from the left, anchoring the eyebrow. */}
+              <motion.span
+                className="inline-block h-px bg-accent-lime/60"
+                initial={{ width: 0 }}
+                animate={{ width: 40 }}
+                transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                aria-hidden="true"
+              />
+              {siteConfig.seo.heroKeyword}
+            </motion.span>
 
-          <AnimatedHeadline
-            id="hero-heading"
-            text={siteConfig.brand.tagline}
-            delay={0.15}
-            className="mt-4 font-display text-5xl leading-none tracking-wide text-white md:text-7xl lg:text-8xl"
-          />
+            <AnimatedHeadline
+              as="span"
+              text={siteConfig.brand.tagline}
+              delay={0.15}
+              className="mt-4 font-display text-5xl leading-none tracking-wide text-white md:text-7xl lg:text-8xl"
+            />
+          </h1>
 
           <motion.p
             className="mt-6 max-w-xl text-lg text-text-secondary"

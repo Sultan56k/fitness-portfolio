@@ -2,6 +2,8 @@
 title: "5 Signs Your Weight Loss Plateau Isn't About Willpower"
 date: "2026-08-22"
 excerpt: "Six weeks of steady loss, then nothing for a month. Before you cut calories further or add cardio, check these five things — a stall is almost always mechanical, not a failure of discipline."
+seoTitle: "Weight Loss Plateau? 5 Causes That Aren't You"
+seoDescription: "Stuck on a weight loss plateau? Before cutting calories again or adding cardio, check these 5 causes. A stall is usually mechanical, not lack of willpower."
 tags: ["Fat Loss", "Nutrition", "Plateau"]
 bucket: "CONSULT"
 cover: "/images/blog/weight-loss-plateau-scale.jpg"

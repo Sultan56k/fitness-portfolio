@@ -72,7 +72,7 @@ export function About() {
                 */}
                 <Image
                   src="/images/trainer.jpg"
-                  alt="Faisal Noor, certified fitness coach"
+                  alt="Faisal Noor, certified online fitness coach and nutrition specialist"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-center"

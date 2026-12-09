@@ -2,6 +2,8 @@
 title: "Diet Plan vs Meal Plan: What's the Real Difference?"
 date: "2026-09-09"
 excerpt: "One tells you exactly what to eat at every meal. The other teaches you how to decide. They suit different people, and picking the wrong one is why plans get abandoned in week three."
+seoTitle: "Diet Plan vs Meal Plan: The Real Difference"
+seoDescription: "A meal plan tells you what to eat; a diet plan teaches you how to decide. Learn which one suits you, and why picking the wrong one fails by week three."
 tags: ["Nutrition", "Diet Plans", "Coaching"]
 bucket: "DIET"
 cover: "/images/blog/meal-plan-vs-diet-framework.jpg"

@@ -65,7 +65,7 @@ export function Services() {
         <SectionHeading
           id="services-heading"
           label="What We Offer"
-          title="Our Services"
+          title="Online Coaching Services"
           subtitle="Three ways to work together — nutrition, strength, or direct 1-on-1 guidance."
         />
 

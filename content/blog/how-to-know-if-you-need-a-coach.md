@@ -2,6 +2,8 @@
 title: "How to Know If You Need a Coach or Just a Better Plan"
 date: "2026-09-03"
 excerpt: "Not everyone needs coaching, and it is worth saying so. Here are the five questions that separate a knowledge problem from an execution problem — and what each one actually costs to fix."
+seoTitle: "Do You Need a Fitness Coach? 5 Questions"
+seoDescription: "Do you need a fitness coach or just a better plan? Five questions that separate a knowledge problem from an execution problem, and what each costs to fix."
 tags: ["Coaching", "Mindset", "Fat Loss"]
 bucket: "CONSULT"
 cover: "/images/blog/choosing-a-fitness-coach.jpg"

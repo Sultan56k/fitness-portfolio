@@ -2,6 +2,8 @@
 title: 'Why "Eat Less, Move More" Advice Fails Most People (An Engineer''s Take on Systems That Actually Work)'
 date: "2026-08-30"
 excerpt: "The advice is technically correct and practically useless. Here is why, borrowed from how software gets built: the problem is never the goal, it is that nobody designed the system that delivers it."
+seoTitle: "Why \"Eat Less, Move More\" Fails Most People"
+seoDescription: "\"Eat less, move more\" is correct and practically useless. An engineer-turned-coach explains the weight loss system that actually delivers results."
 tags: ["Mindset", "Fat Loss", "Habits"]
 bucket: "CONSULT"
 cover: "/images/blog/fitness-systems-engineer-approach.jpg"

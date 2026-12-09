@@ -2,6 +2,8 @@
 title: "The 5 Exercises Everyone Should Master Before Anything Fancy"
 date: "2026-09-05"
 excerpt: "Before cable crossovers and Bulgarian drop sets, there are five movement patterns that cover the entire body. Master them and most of the gym becomes optional."
+seoTitle: "5 Basic Exercises Every Beginner Should Master"
+seoDescription: "Squat, hinge, push, pull, carry: the 5 basic exercises that train your whole body. Master these before anything fancy and most of the gym becomes optional."
 tags: ["Training", "Strength", "Beginners"]
 bucket: "STRENGTH"
 cover: "/images/blog/five-core-exercises-goblet-squat.jpg"

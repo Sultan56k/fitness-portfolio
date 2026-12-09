@@ -2,6 +2,8 @@
 title: "How to Build a High-Protein Diet on a Pakistani Grocery Budget"
 date: "2026-08-23"
 excerpt: "Protein is the one macro worth prioritising and the one people assume they cannot afford. Here is what protein actually costs per gram in a Pakistani market, and how to hit 140 g a day without whey or imported food."
+seoTitle: "High-Protein Diet on a Pakistani Budget"
+seoDescription: "How to eat 140 g of protein a day on a Pakistani grocery budget, without whey. Cost per gram of eggs, daal, chicken, and dairy compared by a coach."
 tags: ["Nutrition", "Protein", "Budget"]
 bucket: "DIET"
 cover: "/images/blog/high-protein-pakistani-budget-foods.jpg"

@@ -2,6 +2,8 @@
 title: "Supplements: What's Worth Your Money and What Isn't"
 date: "2026-09-16"
 excerpt: "Three supplements have solid evidence behind them. Most of the rest are selling you an expensive version of something food already provides. Here is the honest breakdown."
+seoTitle: "Which Supplements Are Worth It? Honest Guide"
+seoDescription: "Only three supplements have solid evidence behind them. An honest guide to which are worth your money, and which just sell you what food already provides."
 tags: ["Nutrition", "Supplements", "Fat Loss"]
 bucket: "DIET"
 cover: "/images/blog/creatine-vitamin-d-supplements.jpg"

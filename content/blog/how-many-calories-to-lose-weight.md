@@ -2,6 +2,8 @@
 title: "How Many Calories Do You Actually Need to Lose Weight?"
 date: "2026-08-20"
 excerpt: "Most calorie targets people are given are either guessed or far too aggressive. Here is how to work out your real number, why the standard advice sets it too low, and how to adjust it as you go."
+seoTitle: "How Many Calories to Lose Weight? Calculate It"
+seoDescription: "How many calories should you eat to lose weight? Work out your real target, see why standard advice sets it too low, and learn how to adjust it as you go."
 tags: ["Nutrition", "Fat Loss", "Calories"]
 bucket: "APP"
 cover: "/images/blog/calorie-tracking-app-phone.jpg"

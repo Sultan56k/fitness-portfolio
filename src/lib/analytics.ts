@@ -59,6 +59,7 @@ export type SectionName =
   | "faq"
   | "contact"
   | "classes"
+  | "latest_posts"
   | "blog_index"
   | "blog_post";
 

@@ -2,6 +2,8 @@
 title: "Water Intake and Weight Loss: Fact vs Overhyped Advice"
 date: "2026-09-11"
 excerpt: "Water does not burn fat, and drinking four litres will not speed anything up. What it does do is worth knowing — particularly the effect it has on the number you see on the scale."
+seoTitle: "Does Drinking Water Help You Lose Weight?"
+seoDescription: "Does drinking water help weight loss? Water does not burn fat, but it does change the number on the scale. What the evidence says and how much you need."
 tags: ["Nutrition", "Hydration", "Fat Loss"]
 bucket: "APP"
 cover: "/images/blog/water-intake-weight-loss.jpg"

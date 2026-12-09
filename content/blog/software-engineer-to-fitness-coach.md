@@ -2,6 +2,8 @@
 title: "From Software Engineer to Fitness Coach: The System Behind My Coaching Approach"
 date: "2026-09-17"
 excerpt: "I spent years building software and running a studio before I coached anyone. That background is not a detour from this work — it is the reason my coaching looks the way it does."
+seoTitle: "Software Engineer to Fitness Coach: My Method"
+seoDescription: "How a software engineer became a certified fitness coach, and why building systems, not motivation, is the core of Faisal Noor's coaching approach."
 tags: ["Coaching", "Mindset", "About"]
 bucket: "CONSULT"
 cover: "/images/blog/engineer-approach-to-coaching.jpg"

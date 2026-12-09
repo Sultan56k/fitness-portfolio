@@ -2,6 +2,8 @@
 title: "TDEE vs BMR: What They Actually Mean for Your Weight Loss Goal"
 date: "2026-08-25"
 excerpt: "Two numbers, constantly confused, and mixing them up is why so many people end up eating far too little. Here is what each one measures, which one your diet should be built on, and how to work out both."
+seoTitle: "TDEE vs BMR: What's the Difference?"
+seoDescription: "TDEE vs BMR explained: what each number measures, which one to build your weight loss diet on, and how to calculate both without eating too little."
 tags: ["Nutrition", "Calories", "Fat Loss"]
 bucket: "APP"
 cover: "/images/blog/tdee-vs-bmr-explained.jpg"

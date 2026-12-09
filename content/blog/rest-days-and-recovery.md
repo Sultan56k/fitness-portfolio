@@ -2,6 +2,8 @@
 title: "Rest Days: Why Skipping Them Is Slowing Your Progress"
 date: "2026-09-14"
 excerpt: "Training is the stimulus. Recovery is where the adaptation actually happens. If you train seven days a week and wonder why nothing is improving, this is usually the reason."
+seoTitle: "Rest Days: Why Skipping Them Stalls Progress"
+seoDescription: "Training is the stimulus; recovery is where you actually improve. Why skipping rest days slows muscle and strength gains, and how many you really need."
 tags: ["Training", "Recovery", "Strength"]
 bucket: "STRENGTH"
 cover: "/images/blog/rest-day-recovery.jpg"

@@ -2,6 +2,8 @@
 title: "Progressive Overload Explained: The One Concept Most Beginners Skip"
 date: "2026-08-26"
 excerpt: "If your workouts look the same today as they did three months ago, your body has no reason to change. This is the principle that separates people who progress from people who just attend."
+seoTitle: "Progressive Overload Explained for Beginners"
+seoDescription: "Progressive overload explained simply: the training principle most beginners skip, why your body stops changing without it, and how to apply it each week."
 tags: ["Training", "Strength", "Beginners"]
 bucket: "STRENGTH"
 cover: "/images/blog/progressive-overload-training-log.jpg"

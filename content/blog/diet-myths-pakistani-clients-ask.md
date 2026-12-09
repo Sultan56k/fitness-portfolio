@@ -2,6 +2,8 @@
 title: "7 Diet Myths Pakistani Clients Ask Me About Every Week"
 date: "2026-08-27"
 excerpt: "Rice makes you fat, ghee is healthy again, lemon water burns belly fat. Here are the seven claims that come up in almost every consultation, and what the evidence actually says about each."
+seoTitle: "7 Pakistani Diet Myths, Debunked by a Coach"
+seoDescription: "Does rice make you fat? Is desi ghee healthy? Does lemon water burn belly fat? A coach answers the 7 diet myths Pakistani clients ask about every week."
 tags: ["Nutrition", "Myths", "Fat Loss"]
 bucket: "DIET"
 cover: "/images/blog/pakistani-diet-myths-consultation.jpg"

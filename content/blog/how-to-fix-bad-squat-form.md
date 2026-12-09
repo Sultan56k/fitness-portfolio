@@ -2,6 +2,8 @@
 title: "How to Fix Bad Squat Form: A Coach's Checklist"
 date: "2026-09-08"
 excerpt: "Knees caving, heels lifting, depth cut short, back rounding. Here is what each fault is actually caused by — because the fix is almost never at the place where the problem shows up."
+seoTitle: "How to Fix Bad Squat Form: Coach's Checklist"
+seoDescription: "Knees caving, heels lifting, back rounding? What causes each squat form fault and how to fix it, because the fix is rarely where the problem shows up."
 tags: ["Training", "Strength", "Form"]
 bucket: "STRENGTH"
 cover: "/images/blog/fixing-squat-form-coaching.jpg"

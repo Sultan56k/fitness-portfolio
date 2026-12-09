@@ -2,6 +2,8 @@
 title: "How I Build a Custom Diet Plan for a New Client (Step by Step)"
 date: "2026-09-01"
 excerpt: "What actually happens between someone signing up and receiving their plan — the questions I ask, the calculations behind the numbers, and why the first version is deliberately not the final one."
+seoTitle: "How a Custom Diet Plan Is Built, Step by Step"
+seoDescription: "How a coach builds a custom diet plan: the intake questions, the calorie and macro calculations, and why the first version is deliberately not the final."
 tags: ["Nutrition", "Diet Plans", "Coaching"]
 bucket: "DIET"
 cover: "/images/blog/building-custom-diet-plan.jpg"

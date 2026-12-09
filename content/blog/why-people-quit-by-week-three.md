@@ -2,6 +2,8 @@
 title: "Why Most People Quit Their Diet by Week 3 (And How to Not Be One of Them)"
 date: "2026-09-13"
 excerpt: "Week three is when motivation has gone, results are not yet visible, and the plan starts feeling like a punishment. Here is why that specific week breaks people, and how to build one that survives it."
+seoTitle: "Why People Quit Diets by Week 3 (and the Fix)"
+seoDescription: "Week three is when motivation fades and results are not yet visible. Why that week breaks most diets, and how to build a plan that survives it."
 tags: ["Fat Loss", "Habits", "Mindset"]
 bucket: "DIET"
 cover: "/images/blog/diet-motivation-week-three.jpg"

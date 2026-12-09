@@ -2,6 +2,8 @@
 title: 'Sustainable Weight Loss: What "1kg a Week" Actually Costs Your Body'
 date: "2026-09-07"
 excerpt: "Losing a kilo a week is possible. What the promise leaves out is how much of it is muscle, what it does to your training, and why the weight usually comes back. Here is the honest arithmetic."
+seoTitle: "Is Losing 1 kg a Week Safe? Sustainable Rates"
+seoDescription: "Is losing 1 kg a week safe? What fast weight loss costs in muscle and training, why the weight returns, and the sustainable rate a coach recommends."
 tags: ["Fat Loss", "Nutrition", "Sustainable"]
 bucket: "DIET"
 cover: "/images/blog/sustainable-vs-crash-diet.jpg"

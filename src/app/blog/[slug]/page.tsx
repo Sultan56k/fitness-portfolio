@@ -48,8 +48,13 @@ export async function generateMetadata({
   const image = post.cover ?? "/opengraph-image";
 
   return {
-    // Bare — the root layout's title template appends the brand name.
-    title,
+    // A hand-written seoTitle is sized for results pages, so it takes the
+    // short brand suffix: the full "| Fit with Faisal Noor" template costs 23
+    // characters of a ~60-character budget and pushes the keywords past the
+    // cut-off. Posts without one keep the bare title + layout template.
+    title: post.seoTitle
+      ? { absolute: `${post.seoTitle} | ${siteConfig.brand.shortName}` }
+      : title,
     description,
     keywords: post.tags,
     authors: [{ name: post.author ?? siteConfig.brand.name }],
@@ -113,13 +118,19 @@ export default async function BlogPostPage({
     image: post.cover
       ? [`${siteConfig.brand.url}${post.cover}`]
       : [`${siteConfig.brand.url}/opengraph-image`],
+    // Both reference the site-wide Person node by @id, so every article is
+    // attributed to the same entity — the expertise signal accumulates on
+    // one author rather than on thirty anonymous name strings.
     author: {
       "@type": "Person",
+      "@id": `${siteConfig.brand.url}/#person`,
       name: post.author ?? siteConfig.brand.name,
-      url: siteConfig.brand.url,
+      url: `${siteConfig.brand.url}/#about`,
+      jobTitle: "Fitness Coach & Nutrition Specialist",
     },
     publisher: {
       "@type": "Person",
+      "@id": `${siteConfig.brand.url}/#person`,
       name: siteConfig.brand.name,
       url: siteConfig.brand.url,
     },
@@ -229,9 +240,15 @@ export default async function BlogPostPage({
               {(post.author ?? siteConfig.brand.name).charAt(0)}
             </span>
             <div>
-              <p className="text-sm font-semibold text-white">
+              {/* Links to the bio: a visible path from article to author
+                  credentials is what search quality guidelines look for. */}
+              <Link
+                href="/#about"
+                rel="author"
+                className="block text-sm font-semibold text-white transition-colors hover:text-accent-lime"
+              >
                 {post.author ?? siteConfig.brand.name}
-              </p>
+              </Link>
               <p className="text-xs text-text-muted">
                 Certified Fitness Coach &amp; Nutrition Specialist
               </p>

@@ -2,6 +2,8 @@
 title: "Online Fitness Coaching vs In-Person: What You're Actually Paying For"
 date: "2026-08-31"
 excerpt: "Online coaching is not a cheaper substitute for a trainer standing next to you — it is a different product. Here is what each one actually buys, and which problem each is genuinely better at solving."
+seoTitle: "Online Fitness Coaching vs Personal Trainer"
+seoDescription: "Online fitness coaching vs an in-person personal trainer: what each one actually buys you, what it costs, and which problem each is better at solving."
 tags: ["Coaching", "Training", "Online"]
 bucket: "CONSULT"
 cover: "/images/blog/online-vs-in-person-coaching.jpg"

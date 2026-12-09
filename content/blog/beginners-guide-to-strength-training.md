@@ -2,6 +2,8 @@
 title: "Beginner's Guide to Strength Training: What to Do in Your First 4 Weeks"
 date: "2026-08-21"
 excerpt: "Your first month decides whether training becomes a habit or another abandoned attempt. Here is exactly what to do, how much to lift, and why doing less than you can is the right call early on."
+seoTitle: "Strength Training for Beginners: First 4 Weeks"
+seoDescription: "A beginner strength training plan for your first 4 weeks: which exercises to do, how much to lift, and why starting lighter builds the habit that lasts."
 tags: ["Training", "Strength", "Beginners"]
 bucket: "STRENGTH"
 cover: "/images/blog/beginner-strength-training-dumbbells.jpg"

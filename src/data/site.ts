@@ -162,13 +162,41 @@ export const siteConfig = {
     shortName: "Faisal Noor",
     tagline: "Transform Your Body. Elevate Your Life.",
     description:
-      "Certified fitness coach & nutrition specialist helping clients build strength, lose fat, and live healthier — online and 1-on-1.",
+      "Certified online fitness coach & nutrition specialist in Pakistan. Custom diet plans, strength training, and 1-on-1 coaching to help you lose fat and build strength.",
     email: "hey@faisalnoor.com",
     /**
      * Feeds `metadataBase`, the sitemap, canonical URLs, OG tags, and the
      * Person JSON-LD — every absolute URL the site emits derives from this.
      */
     url: "https://faisalnoor.com",
+    /** ISO 3166-1 code for the primary market. Feeds areaServed in JSON-LD. */
+    country: "PK",
+    countryName: "Pakistan",
+  },
+  /**
+   * Search-facing copy for the homepage. Kept apart from the on-page tagline
+   * on purpose: the tagline is written to move a visitor already here, this is
+   * written to match what people type into Google — "online fitness coach
+   * Pakistan", "diet plan Pakistan", "nutritionist". Title stays ≤ 60 chars and
+   * the description ≤ 160 so neither is truncated in results.
+   */
+  seo: {
+    homeTitle: "Online Fitness Coach & Nutritionist in Pakistan | Faisal Noor",
+    homeDescription:
+      "Online fitness coach & nutritionist in Pakistan. Custom diet plans for weight loss, strength training courses, and 1-on-1 coaching. Book a consultation today.",
+    /** Visible keyword line above the hero tagline, inside the page's H1. */
+    heroKeyword: "Online Fitness Coach & Nutritionist in Pakistan",
+    keywords: [
+      "online fitness coach Pakistan",
+      "nutritionist in Pakistan",
+      "diet plan for weight loss Pakistan",
+      "personal trainer Pakistan",
+      "online personal trainer",
+      "strength training course",
+      "weight loss coach",
+      "Pakistani diet plan",
+      "Faisal Noor",
+    ],
   },
   social: {
     instagram: "https://www.instagram.com/faisalnoor8/",
@@ -222,7 +250,7 @@ export const siteConfig = {
      * a click in a results page against nine other results.
      */
     metaDescription:
-      "Evidence-based fitness and nutrition articles from certified coach Faisal Noor — training programmes, diet strategy, fat loss, and habits that actually last.",
+      "Evidence-based fitness and nutrition articles from certified coach Faisal Noor — Pakistani diet plans, fat loss, strength training, and habits that actually last.",
     /** Shown on the index before the first post is published. */
     emptyState:
       "The first articles are being written. Check back shortly, or follow along on Instagram in the meantime.",

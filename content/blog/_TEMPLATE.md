@@ -2,6 +2,8 @@
 title: "Your Post Title Here"
 date: "2026-08-20"
 excerpt: "One or two sentences that sell the article. This is what shows on the blog card AND what Google displays under your link in search results, so make it count."
+seoTitle: "Keyword-First Title, Max 46 Characters"
+seoDescription: "120-158 characters. Lead with the search phrase, say what the reader gets, and match the article. Shown under your link in Google."
 tags: ["Nutrition", "Training"]
 bucket: "DIET"
 cover: "/images/blog/your-image.jpg"

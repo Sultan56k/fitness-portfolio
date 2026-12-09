@@ -2,6 +2,8 @@
 title: "Why Most Diet Plans Fail in Pakistan (And What Actually Works With Local Food)"
 date: "2026-08-19"
 excerpt: "Quinoa, kale, and salmon are not why your diet failed. Most plans collapse because they were built for a kitchen you do not have. Here is what works with roti, daal, and a real grocery budget."
+seoTitle: "Why Diet Plans Fail in Pakistan & What Works"
+seoDescription: "Most diet plans fail in Pakistan because they are built for a kitchen you do not have. A weight loss approach that works with roti, daal, and local food."
 tags: ["Nutrition", "Fat Loss", "Diet Plans"]
 bucket: "DIET"
 cover: "/images/blog/pakistani-protein-foods.jpg"

@@ -2,6 +2,8 @@
 title: 'Does Lifting Weights Make Women "Bulky"? Here''s What Actually Happens'
 date: "2026-08-28"
 excerpt: "The fear that stops more women from lifting than any other, examined properly — the hormonal reality, what actually changes in the first year, and why the women you admire are almost certainly lifting."
+seoTitle: "Does Lifting Make Women Bulky? The Truth"
+seoDescription: "Will lifting weights make women bulky? The hormonal reality, what actually changes in your first year of strength training, and why the answer is no."
 tags: ["Training", "Strength", "Women"]
 bucket: "STRENGTH"
 cover: "/images/blog/woman-deadlift-strength-training.jpg"

@@ -2,6 +2,8 @@
 title: "Why Your Step Count Might Matter More Than Your Workout"
 date: "2026-09-06"
 excerpt: "An hour in the gym burns less than most people think. The walking you do the rest of the day often burns more — and it is the first thing to disappear when a diet starts."
+seoTitle: "Daily Step Count for Weight Loss: Why It Matters"
+seoDescription: "Why your daily step count can burn more calories than your workout, how many steps a day you need for weight loss, and why steps drop when dieting starts."
 tags: ["Fat Loss", "Activity", "Habits"]
 bucket: "APP"
 cover: "/images/blog/daily-step-count-walking.jpg"

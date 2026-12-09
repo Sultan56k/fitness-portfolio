@@ -2,6 +2,8 @@
 title: "What a Strength Training Form Check Actually Catches (With Examples)"
 date: "2026-09-02"
 excerpt: "Most people think form checks are about avoiding injury. That is part of it — but the more common finding is that you are working the wrong muscle entirely, which is why the lift stopped progressing."
+seoTitle: "What a Form Check Catches: Real Examples"
+seoDescription: "What a strength training form check actually catches, with examples: why your lift stopped progressing and how often you are working the wrong muscle."
 tags: ["Training", "Strength", "Form"]
 bucket: "STRENGTH"
 cover: "/images/blog/strength-training-form-check-video.jpg"

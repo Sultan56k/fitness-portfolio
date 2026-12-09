@@ -34,8 +34,8 @@ The filename is your URL slug, and it is a ranking signal. Use lowercase words s
 | `author` | No | Defaults to the site brand name. |
 | `published` | No | Set `false` to keep a draft in the repo without publishing it. |
 | `updated` | No | `YYYY-MM-DD`, set when you materially revise a post. Shows "Updated" and refreshes the sitemap. |
-| `seoTitle` | No | Overrides `title` in the browser tab and search results only. |
-| `seoDescription` | No | Overrides `excerpt` as the meta description only. |
+| `seoTitle` | Recommended | Overrides `title` in the browser tab and search results only. **Keep it ≤ 46 characters**, main keyword first — it gets " \| Faisal Noor" appended, and Google cuts titles off at ~60. |
+| `seoDescription` | Recommended | Overrides `excerpt` as the meta description only. **120–158 characters**, include the keyword people would search. |
 
 ### Funnel buckets
 

@@ -8,7 +8,12 @@ interface AnimatedHeadlineProps {
   className?: string;
   id?: string;
   delay?: number;
-  as?: "h1" | "h2";
+  /**
+   * "span" renders the animated words inside a parent heading the caller owns
+   * — used where the heading needs more than this one line (the hero H1 also
+   * carries a keyword line).
+   */
+  as?: "h1" | "h2" | "span";
 }
 
 /**
@@ -27,13 +32,17 @@ export function AnimatedHeadline({
   as = "h1",
 }: AnimatedHeadlineProps) {
   const words = text.split(" ");
-  const MotionTag = as === "h1" ? motion.h1 : motion.h2;
+  const MotionTag =
+    as === "h1" ? motion.h1 : as === "h2" ? motion.h2 : motion.span;
+  const isHeading = as !== "span";
 
   return (
     <MotionTag
       id={id}
       className={cn("flex flex-wrap", className)}
-      aria-label={text}
+      // aria-label is only valid on the heading roles; a generic span gets the
+      // text as visually-hidden content instead.
+      aria-label={isHeading ? text : undefined}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.4 }}
@@ -44,6 +53,7 @@ export function AnimatedHeadline({
         },
       }}
     >
+      {!isHeading && <span className="sr-only">{text}</span>}
       {words.map((word, index) => (
         <span
           key={`${word}-${index}`}

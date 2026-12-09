@@ -2,6 +2,8 @@
 title: "Muscle Gain on a Budget: A Realistic Plan for Skinny Beginners"
 date: "2026-09-12"
 excerpt: "If you have always been thin and nothing you eat seems to change it, the problem is almost never your metabolism. Here is what actually works, using food you can afford."
+seoTitle: "Muscle Gain on a Budget for Skinny Beginners"
+seoDescription: "A realistic muscle gain plan for skinny beginners on a budget. Why it is rarely your metabolism, and how to eat enough using affordable everyday food."
 tags: ["Muscle Gain", "Nutrition", "Beginners"]
 bucket: "STRENGTH"
 cover: "/images/blog/muscle-gain-budget-food.jpg"
