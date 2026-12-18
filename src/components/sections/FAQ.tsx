@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { Plus } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { Button } from "@/components/ui/Button";
@@ -126,24 +126,31 @@ export function FAQ() {
                     </button>
                   </h3>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={`faq-panel-${item.id}`}
-                        role="region"
-                        aria-labelledby={`faq-trigger-${item.id}`}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.4, ease: [...EASE_OUT_EXPO] }}
-                        className="overflow-hidden"
-                      >
-                        <p className="px-6 pb-5 text-sm leading-relaxed text-text-secondary">
-                          {item.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/*
+                    Always in the DOM, collapsed to zero height when closed.
+                    Mounting the answer only on click left it out of the
+                    server HTML entirely, so search engines indexed nine
+                    questions with no answers. `inert` keeps a closed panel
+                    out of the tab order and the a11y tree.
+                  */}
+                  <motion.div
+                    id={`faq-panel-${item.id}`}
+                    role="region"
+                    aria-labelledby={`faq-trigger-${item.id}`}
+                    initial={false}
+                    animate={
+                      isOpen
+                        ? { height: "auto", opacity: 1 }
+                        : { height: 0, opacity: 0 }
+                    }
+                    transition={{ duration: 0.4, ease: [...EASE_OUT_EXPO] }}
+                    className="overflow-hidden"
+                    inert={!isOpen}
+                  >
+                    <p className="px-6 pb-5 text-sm leading-relaxed text-text-secondary">
+                      {item.answer}
+                    </p>
+                  </motion.div>
                 </div>
               </RevealItem>
             );

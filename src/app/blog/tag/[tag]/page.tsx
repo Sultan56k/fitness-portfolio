@@ -31,7 +31,7 @@ export async function generateMetadata({
   const socialTitle = `${title} | ${siteConfig.brand.name}`;
   const description = `${entry.count} ${
     entry.count === 1 ? "article" : "articles"
-  } on ${entry.tag.toLowerCase()} — practical fitness and nutrition guidance from certified coach ${siteConfig.brand.name}.`;
+  } on ${entry.tag.toLowerCase()} — practical fitness and nutrition guidance from certified coach ${siteConfig.brand.shortName}.`;
 
   return {
     title,

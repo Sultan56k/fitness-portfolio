@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +24,12 @@ interface AnimatedHeadlineProps {
  *
  * The full string stays available to screen readers via aria-label while the
  * animated word spans are hidden from the a11y tree.
+ *
+ * A real space is emitted between word spans. The visual gap comes from CSS
+ * padding, but search engines read text content, and without the space node
+ * "Online Coaching Services" was extracted as "OnlineCoachingServices" — one
+ * unrecognisable token instead of three keywords. Whitespace-only text between
+ * flex items is not rendered, so the layout is unchanged.
  */
 export function AnimatedHeadline({
   text,
@@ -40,8 +47,9 @@ export function AnimatedHeadline({
     <MotionTag
       id={id}
       className={cn("flex flex-wrap", className)}
-      // aria-label is only valid on the heading roles; a generic span gets the
-      // text as visually-hidden content instead.
+      // aria-label is only valid on the heading roles. In span mode the words
+      // themselves stay in the a11y tree instead (see aria-hidden below) — a
+      // visually-hidden copy would put the sentence in the HTML twice.
       aria-label={isHeading ? text : undefined}
       initial="hidden"
       whileInView="visible"
@@ -53,37 +61,38 @@ export function AnimatedHeadline({
         },
       }}
     >
-      {!isHeading && <span className="sr-only">{text}</span>}
       {words.map((word, index) => (
-        <span
-          key={`${word}-${index}`}
-          className="inline-block overflow-hidden pb-[0.12em] pr-[0.25em]"
-          aria-hidden="true"
-        >
-          <motion.span
-            className="inline-block will-change-transform"
-            variants={{
-              // The word rises out of the mask while un-blurring and
-              // straightening from a slight tilt — the extra two properties
-              // are what separate this from a plain slide-up.
-              hidden: {
-                y: "115%",
-                opacity: 0,
-                rotate: 4,
-                filter: "blur(8px)",
-              },
-              visible: {
-                y: "0%",
-                opacity: 1,
-                rotate: 0,
-                filter: "blur(0px)",
-                transition: { duration: 1.05, ease: [0.16, 1, 0.3, 1] },
-              },
-            }}
+        <Fragment key={`${word}-${index}`}>
+          {index > 0 && " "}
+          <span
+            className="inline-block overflow-hidden pb-[0.12em] pr-[0.25em]"
+            aria-hidden={isHeading ? "true" : undefined}
           >
-            {word}
-          </motion.span>
-        </span>
+            <motion.span
+              className="inline-block will-change-transform"
+              variants={{
+                // The word rises out of the mask while un-blurring and
+                // straightening from a slight tilt — the extra two properties
+                // are what separate this from a plain slide-up.
+                hidden: {
+                  y: "115%",
+                  opacity: 0,
+                  rotate: 4,
+                  filter: "blur(8px)",
+                },
+                visible: {
+                  y: "0%",
+                  opacity: 1,
+                  rotate: 0,
+                  filter: "blur(0px)",
+                  transition: { duration: 1.05, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+            >
+              {word}
+            </motion.span>
+          </span>
+        </Fragment>
       ))}
     </MotionTag>
   );

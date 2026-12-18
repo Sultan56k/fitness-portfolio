@@ -183,6 +183,9 @@ export function Hero() {
               />
               {siteConfig.seo.heroKeyword}
             </motion.span>
+            {/* Real space so the H1 reads "…Pakistan Transform…", not
+                "…PakistanTransform…". Collapses between the two block lines. */}
+            {" "}
 
             <AnimatedHeadline
               as="span"
