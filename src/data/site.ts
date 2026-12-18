@@ -1111,10 +1111,8 @@ export const siteConfig = {
     home: "Back to Home",
   },
   legal: {
-    /** Shown at the top of /privacy and /terms until real copy is supplied. */
-    placeholderNotice:
-      "This is placeholder text. Have it reviewed by a legal professional before launch.",
-    lastUpdated: "August 3, 2026",
+    /** Bump whenever /privacy or /terms copy changes. */
+    lastUpdated: "December 18, 2026",
   },
   marquee: [
     "STRENGTH",

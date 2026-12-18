@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
 export interface LegalSection {
@@ -14,8 +14,7 @@ export interface LegalSection {
  * Shared shell for /privacy and /terms. Server component — these pages are
  * static text and need none of the motion machinery the homepage sections use.
  *
- * py-32 clears the sticky navbar; the placeholder banner is deliberately loud
- * so this copy is never mistaken for reviewed legal text.
+ * py-32 clears the sticky navbar.
  */
 export function LegalPage({
   title,
@@ -43,19 +42,6 @@ export function LegalPage({
         <p className="mt-3 text-sm text-text-muted">
           Last updated: {siteConfig.legal.lastUpdated}
         </p>
-
-        <div
-          className="mt-8 flex items-start gap-3 rounded-xl border border-accent-orange/30 bg-accent-orange/10 px-5 py-4"
-          role="note"
-        >
-          <AlertTriangle
-            className="mt-0.5 h-5 w-5 shrink-0 text-accent-orange"
-            aria-hidden="true"
-          />
-          <p className="text-sm text-text-secondary">
-            {siteConfig.legal.placeholderNotice}
-          </p>
-        </div>
 
         <p className="mt-8 leading-relaxed text-text-secondary">{intro}</p>
 

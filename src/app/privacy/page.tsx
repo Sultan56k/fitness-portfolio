@@ -11,15 +11,23 @@ export const metadata: Metadata = {
 };
 
 /**
- * Copy describes what the contact form genuinely does today — name, email,
- * goal and message, delivered by email through Resend. Keep it in sync if the
- * form's fields or processors change.
+ * Copy describes what the site genuinely does today: the contact form (name,
+ * email, goal, message — delivered by Resend), GA4 analytics, Calendly and
+ * WhatsApp for bookings and chat, and Vercel hosting. Keep it in sync when a
+ * form field, processor, or tracking tool changes — a policy that contradicts
+ * the site is worse than none.
  */
 const sections: LegalSection[] = [
   {
-    heading: "Information We Collect",
+    heading: "Who We Are",
     body: [
-      "We collect only the information you choose to give us. When you submit the contact form, we receive:",
+      `${siteConfig.brand.name} is an online fitness coaching and nutrition service run by Faisal Noor, a certified fitness coach based in ${siteConfig.brand.countryName}. In this policy, "we", "us" and "our" refer to ${siteConfig.brand.name}, and "you" refers to anyone who visits this website or uses our services.`,
+    ],
+  },
+  {
+    heading: "Information You Give Us",
+    body: [
+      "We collect only the information you choose to share with us. When you submit the contact form, we receive:",
     ],
     bullets: [
       "Your name",
@@ -29,47 +37,78 @@ const sections: LegalSection[] = [
     ],
   },
   {
-    heading: "How We Use Your Information",
+    heading: "Information Clients Share During Coaching",
     body: [
-      "Your information is used solely to respond to your enquiry and, if you become a client, to deliver the coaching services you have requested.",
-      "We do not sell, rent, or trade your personal information to third parties. We do not use your details for advertising, and we will not add you to a marketing list without your explicit consent.",
+      "If you become a client, we will ask for the details needed to build a safe and effective plan. This can include your age, height, weight, body measurements, progress photos, eating habits, training history, injuries, and relevant health or medical information.",
+      "Health information is sensitive, so we use it only to design and adjust your plan, never share it with anyone else without your permission, and you can choose not to provide any detail you are uncomfortable sharing.",
+    ],
+  },
+  {
+    heading: "Information Collected Automatically",
+    body: [
+      "We use Google Analytics to understand how visitors use this website — for example, which pages are read, how long people stay, and which buttons are clicked. Google Analytics uses cookies and collects information such as your approximate location (city or country), device type, browser, and the pages you visit. It does not give us your name or contact details.",
+      "Our hosting provider, Vercel, also keeps standard server logs, which include IP addresses, to keep the site secure and running.",
+      "You can block or delete cookies in your browser settings, or opt out of Google Analytics on every website by installing Google's opt-out browser add-on. The site will continue to work normally.",
+    ],
+  },
+  {
+    heading: "How We Use Your Information",
+    body: ["We use your information to:"],
+    bullets: [
+      "Reply to your enquiry",
+      "Schedule consultations and deliver the coaching, diet, or training plan you have paid for",
+      "Track your progress and adjust your plan over time",
+      "Understand and improve how the website performs",
+      "Meet any legal, tax, or accounting obligations",
+    ],
+  },
+  {
+    heading: "What We Never Do",
+    body: [
+      "We do not sell, rent, or trade your personal information. We do not use your details for advertising, and we will not add you to a marketing list without your explicit consent. Progress photos or testimonials are only ever shown publicly with your written permission.",
     ],
   },
   {
     heading: "Third-Party Services",
     body: [
-      "Contact form submissions are delivered to us by email through Resend, an email delivery provider. Your message passes through their systems in order to reach our inbox.",
-      "If you book a consultation, scheduling is handled by Calendly, and any information you provide during booking is governed by Calendly's own privacy policy. Messages you send us via WhatsApp are governed by WhatsApp's privacy policy.",
+      "We rely on a small number of trusted services to run this website and our coaching. Each one processes data under its own privacy policy:",
+    ],
+    bullets: [
+      "Vercel — website hosting",
+      "Google Analytics — anonymous website usage statistics",
+      "Resend — delivers contact form messages to our inbox",
+      "Calendly — consultation booking and scheduling",
+      "WhatsApp — messaging, if you choose to contact us there",
     ],
   },
   {
     heading: "Data Retention",
     body: [
-      "We keep enquiry emails for as long as needed to respond and to maintain a record of our correspondence. You may ask us to delete your information at any time and we will do so, unless we are required to retain it for legal or accounting reasons.",
+      "We keep enquiry emails and client records for as long as needed to respond to you, deliver your plan, and keep a record of our work together. Client records are deleted on request once your plan has ended, unless we need to keep certain details for legal or accounting reasons. Google Analytics data is deleted automatically at the end of the retention period set in our account, which is never longer than 14 months.",
     ],
   },
   {
-    heading: "Cookies and Analytics",
+    heading: "How We Protect Your Information",
     body: [
-      "This site does not currently set advertising or tracking cookies. If analytics are introduced in future, this policy will be updated before those tools go live.",
+      "This website is served only over a secure HTTPS connection, and access to client information is limited to the coach delivering your plan. No method of storing or sending data online is completely secure, but we take reasonable steps to protect what you share with us.",
     ],
   },
   {
     heading: "Your Rights",
     body: [
-      "Depending on where you live, you may have the right to access, correct, or delete the personal information we hold about you, and to object to how we use it. To exercise any of these rights, contact us using the email address below.",
+      "You can ask us at any time to see the personal information we hold about you, correct it, or delete it, and you can object to how we use it. To make a request, email us at the address below and we will respond within 30 days.",
     ],
   },
   {
     heading: "Children's Privacy",
     body: [
-      "Our services are not directed at children under 16, and we do not knowingly collect information from them. If you believe a child has provided us with personal information, please contact us so we can remove it.",
+      "Our services are intended for adults. We do not knowingly collect information from anyone under 16. Clients aged 16 or 17 may only enrol with a parent or guardian's consent. If you believe a child has sent us personal information, please contact us so we can remove it.",
     ],
   },
   {
     heading: "Changes to This Policy",
     body: [
-      "We may update this policy from time to time. The date at the top of this page reflects the most recent revision.",
+      "We may update this policy when our services or the tools we use change. The date at the top of this page shows the most recent revision.",
     ],
   },
 ];
