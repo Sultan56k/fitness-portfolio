@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { CheckCircle2, Loader2, Send, Tag, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
@@ -464,6 +465,19 @@ export function Contact() {
                     </Button>
                   </Magnetic>
                 </div>
+
+                {/* Consent notice at the point of submission, where people
+                    actually decide whether to hand over their details. */}
+                <p className="mt-5 text-center text-xs text-text-muted sm:text-left">
+                  By sending this message, you agree to our{" "}
+                  <Link
+                    href="/privacy"
+                    className="text-text-secondary underline underline-offset-4 transition-colors hover:text-accent-lime"
+                  >
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
               </form>
             )}
           </div>
