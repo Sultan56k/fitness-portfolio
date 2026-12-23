@@ -105,7 +105,7 @@ export function Testimonials() {
       />
 
       <div className="section-container relative z-10">
-        <Reveal preset="scale-down" amount={0.4}>
+        <Reveal preset="scale-down">
           <SectionHeading
             id="testimonials-heading"
             label="Social Proof"

@@ -111,7 +111,11 @@ export function HeroScene({
     return () => observer.disconnect();
   }, []);
 
-  const dpr: [number, number] = isMobile ? [1, 1.5] : [1, 2];
+  // Capped at 1.5 on desktop too. At DPR 2 a full-bleed hero canvas is 4x the
+  // pixels of DPR 1 — every one of them shaded with PBR metal and a shadow
+  // map, 60 times a second. The difference at 1.5 is not visible on a moving,
+  // soft-lit object; the GPU (and laptop fan) notice it immediately.
+  const dpr: [number, number] = isMobile ? [1, 1.25] : [1, 1.5];
 
   return (
     <div ref={containerRef} className="h-full w-full">

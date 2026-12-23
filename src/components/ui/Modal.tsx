@@ -142,7 +142,7 @@ export function Modal({
             aria-label={title}
             tabIndex={-1}
             className={cn(
-              "glass-panel relative z-10 max-h-[88vh] w-full overflow-y-auto rounded-b-none p-6 outline-none sm:max-w-2xl sm:rounded-2xl md:p-8",
+              "glass-panel glass-panel-frosted relative z-10 max-h-[88vh] w-full overflow-y-auto rounded-b-none p-6 outline-none sm:max-w-2xl sm:rounded-2xl md:p-8",
               className,
             )}
             initial={{ opacity: 0, y: 40, scale: 0.97 }}

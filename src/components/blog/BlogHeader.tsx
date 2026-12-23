@@ -11,8 +11,8 @@ import { motion } from "motion/react";
  * because search engines read the `h1` as the page's topic.
  */
 const fadeUp = {
-  hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
-  visible: { opacity: 1, y: 0, filter: "blur(0px)" },
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0 },
 };
 
 export function BlogHeader({

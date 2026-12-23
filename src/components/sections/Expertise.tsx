@@ -7,7 +7,7 @@ import { RevealGroup } from "@/components/motion/Reveal";
 import { ScrollScene } from "@/components/motion/Parallax";
 
 /**
- * Signature entrance: the whole block scales up into focus out of a blur as
+ * Signature entrance: the whole block scales and fades up into place as
  * it enters, then the specialization pills burst in individually with a
  * rotate-and-overshoot pop.
  */
@@ -19,7 +19,7 @@ export function Expertise() {
       aria-labelledby="expertise-heading"
     >
       <div className="section-container">
-        <ScrollScene from={0.9} blur>
+        <ScrollScene from={0.9}>
           <SectionHeading
             id="expertise-heading"
             label="Specializations"

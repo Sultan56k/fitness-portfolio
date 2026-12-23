@@ -55,7 +55,7 @@ export function OnlineClasses() {
       aria-labelledby="classes-heading"
     >
       <div className="section-container grid gap-10 lg:grid-cols-2 lg:items-center">
-        <Reveal preset="clip-left" amount={0.25}>
+        <Reveal preset="clip-left">
           <motion.div
             style={{
               rotate: panelRotate,

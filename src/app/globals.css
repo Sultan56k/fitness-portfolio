@@ -65,8 +65,6 @@ html {
      -80 offset, so this only matters on the reduced-motion path where Lenis
      is disabled and the browser handles #anchor scrolling itself. */
   scroll-padding-top: 5rem;
-  /* Written each frame by SmoothScrollProvider, clamped to -1…1. */
-  --scroll-velocity: 0;
 }
 
 body {
@@ -87,17 +85,32 @@ body {
 
 /* Card surface. Tracks the lifted base tone — the old hardcoded
    rgba(18,18,26) was tied to the pre-v3 near-black and would now read as a
-   dark hole punched into every section. */
+   dark hole punched into every section.
+
+   No backdrop-filter. It used to carry blur(12px), and every card on the
+   page (services, pricing, FAQ, app features, blog cards — dozens of them)
+   then had to re-sample and re-blur whatever sat behind it on every scroll
+   and animation frame. What sits behind is a near-flat dark section
+   background, so the blur was all cost and no visible effect. The fill is a
+   touch more opaque to keep the same perceived surface. */
 .glass-panel {
-  background: rgba(34, 39, 48, 0.62);
-  backdrop-filter: blur(12px);
+  background: rgba(34, 39, 48, 0.7);
   border: 1px solid var(--color-border);
   border-radius: 16px;
+}
+
+/* The one place frosted glass is actually seen: an open modal over page
+   content. A single element, shown briefly, so the blur is affordable. */
+.glass-panel-frosted {
+  backdrop-filter: blur(12px);
 }
 
 /* Velocity shear. Only the marquee bands take it — applying a skew to
    body text would smear glyph rendering during every scroll. */
 .velocity-skew {
+  /* Written onto these elements (not :root) by SmoothScrollProvider while
+     scrolling, clamped to -1…1. */
+  --scroll-velocity: 0;
   transform: skewY(calc(var(--scroll-velocity) * 1.2deg));
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -136,12 +149,21 @@ html.modal-open body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Section-level ambient glow, positioned by the consuming section. */
+/* Section-level ambient glow, positioned by the consuming section.
+
+   Soft edge from a radial mask, not filter: blur(120px). A 120px blur is one
+   of the most expensive things a browser can rasterise, there were eight of
+   these on the homepage, and several ride scroll-linked transforms inside
+   animated parents — each re-raster cost frames. The mask gives the same
+   diffuse falloff for close to nothing. `scale` widens it to match the spread
+   the blur used to add beyond the element's own box (it is a separate
+   property from Tailwind's `translate`, so positioning classes still work). */
 .glow-orb {
   position: absolute;
   border-radius: 9999px;
   pointer-events: none;
-  filter: blur(120px);
+  scale: 1.6;
+  mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
 }
 
 /* ---- Hero backdrop: sunrise ------------------------------------------
@@ -202,6 +224,9 @@ html.modal-open body {
   border-radius: 58% 42% 47% 53% / 52% 46% 54% 48%;
   pointer-events: none;
   filter: blur(110px);
+  /* Its own layer: the blur is rasterised once, and the looping scale and
+     scroll drift (both transforms) are then pure GPU work. */
+  will-change: transform;
 }
 
 /* Horizon haze: a soft bright band low in the frame, the way light pools
@@ -264,6 +289,63 @@ html.modal-open body {
 .btn-primary:hover {
   box-shadow: 0 6px 30px rgba(255, 107, 53, 0.5);
   transform: scale(1.05);
+}
+
+/* ---- Hero entrance ------------------------------------------------
+   Pure CSS so the above-the-fold copy animates in as soon as the HTML is
+   parsed. The rest of the page uses Motion, which renders hidden on the
+   server and can only start after hydration — fine below the fold, but for
+   the hero that kept the largest text on the page invisible until every
+   script had loaded. `both` holds the start frame through any delay. */
+@keyframes hero-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(115%) rotate(4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-word {
+  animation: hero-word-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-fade-up {
+  animation: hero-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-rule {
+  animation: hero-rule 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word,
+  .hero-fade-up,
+  .hero-rule {
+    animation: none;
+  }
 }
 
 /* Hero scroll indicator */
@@ -411,13 +493,12 @@ html.modal-open body {
     animation: none;
   }
 
-  /* The hero blobs morph via Motion's `animate` on borderRadius/scale. Motion's
-     reducedMotion="user" only strips transform and layout animations, so the
-     border-radius morph would otherwise survive — pin the shape explicitly and
-     drop the blur cost along with it. */
+  /* The hero blobs only animate scale now, which Motion's reducedMotion
+     already strips. A lighter blur keeps the static layer cheap. */
   .hero-shape {
     border-radius: 50%;
     filter: blur(56px);
+    will-change: auto;
   }
 
   .hero-grid {

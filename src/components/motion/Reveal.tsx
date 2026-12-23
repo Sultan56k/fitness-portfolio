@@ -22,6 +22,22 @@ const directionToPreset: Record<Direction, RevealPreset> = {
 
 type Tag = "div" | "section" | "article" | "li" | "span" | "ul" | "p";
 
+/**
+ * Shared trigger for every reveal: fire as soon as any part of the element
+ * crosses a line 8% above the bottom of the viewport.
+ *
+ * This replaced a fractional `amount` (e.g. "20% of the element visible").
+ * A fraction is relative to the element's own height, so a tall block — the
+ * stacked pricing cards or the FAQ list on a phone — needed several hundred
+ * pixels of scrolling into it before anything appeared, and the page read as
+ * empty, lazily-loading space. A viewport-relative line fires at the same
+ * moment regardless of how tall the content is.
+ */
+export const REVEAL_VIEWPORT = {
+  amount: "some",
+  margin: "0px 0px -8% 0px",
+} as const;
+
 interface RevealProps {
   children: React.ReactNode;
   /** Preferred API — picks one of the named entrance presets. */
@@ -30,12 +46,8 @@ interface RevealProps {
   direction?: Direction;
   delay?: number;
   className?: string;
-  /** Adds a blur-clear on top of whichever preset is active. */
-  blur?: boolean;
   /** Stretch or compress the preset's own duration. */
   speed?: number;
-  /** How much of the element must be in view before it fires. */
-  amount?: number;
   /** Replay the animation every time it re-enters the viewport. */
   repeat?: boolean;
   as?: Tag;
@@ -53,33 +65,22 @@ export function Reveal({
   direction = "up",
   delay = 0,
   className,
-  blur = false,
   speed = 1,
-  amount = 0.2,
   repeat = false,
   as = "div",
 }: RevealProps) {
   const MotionTag = motion[as];
   const active = preset ?? directionToPreset[direction];
-  const variants = buildVariants(active, delay, speed);
-
-  // `blur` layers onto any preset — the preset may already blur, in which
-  // case these writes are identical and harmless.
-  const merged: Variants = blur
-    ? {
-        hidden: { ...(variants.hidden as object), filter: "blur(16px)" },
-        visible: { ...(variants.visible as object), filter: "blur(0px)" },
-      }
-    : variants;
+  const variants: Variants = buildVariants(active, delay, speed);
 
   return (
     <MotionTag
       className={cn(className)}
       style={isThreeD(active) ? { perspective: 1200 } : undefined}
-      variants={merged}
+      variants={variants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: !repeat, amount }}
+      viewport={{ once: !repeat, ...REVEAL_VIEWPORT }}
     >
       {children}
     </MotionTag>
@@ -93,9 +94,8 @@ export function Reveal({
 export function RevealGroup({
   children,
   className,
-  stagger = 0.12,
+  stagger = 0.1,
   delay = 0,
-  amount = 0.15,
   /** Run the cascade back-to-front. */
   reverse = false,
   repeat = false,
@@ -105,7 +105,6 @@ export function RevealGroup({
   className?: string;
   stagger?: number;
   delay?: number;
-  amount?: number;
   reverse?: boolean;
   repeat?: boolean;
   as?: "div" | "ul";
@@ -117,7 +116,7 @@ export function RevealGroup({
       className={cn(className)}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: !repeat, amount }}
+      viewport={{ once: !repeat, ...REVEAL_VIEWPORT }}
       variants={{
         hidden: {},
         visible: {
@@ -192,7 +191,7 @@ export function MaskReveal({
       className={cn(className)}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, ...REVEAL_VIEWPORT }}
       variants={{
         hidden: {},
         visible: { transition: { staggerChildren: stagger, delayChildren: delay } },
@@ -207,7 +206,7 @@ export function MaskReveal({
               visible: {
                 y: "0%",
                 opacity: 1,
-                transition: { duration: 1, ease: [...EASE_OUT_EXPO] },
+                transition: { duration: 0.75, ease: [...EASE_OUT_EXPO] },
               },
             }}
           >

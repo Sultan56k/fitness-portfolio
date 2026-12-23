@@ -27,8 +27,8 @@ export function Hero() {
   const [sceneReady, setSceneReady] = useState(false);
 
   // Scroll-linked exit. The hero doesn't just fade — it recedes: the copy
-  // drifts up, shrinks, blurs and tilts back on the X axis, so the next
-  // section reads as arriving *over* it rather than after it.
+  // drifts up, shrinks and tilts back on the X axis, so the next section
+  // reads as arriving *over* it rather than after it.
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
@@ -45,7 +45,10 @@ export function Hero() {
   const contentY = useTransform(eased, [0, 1], [0, 220]);
   const contentOpacity = useTransform(eased, [0, 0.65], [1, 0]);
   const contentScale = useTransform(eased, [0, 1], [1, 0.82]);
-  const contentBlur = useTransform(eased, [0, 0.8], ["blur(0px)", "blur(14px)"]);
+  // No scroll-linked blur: a filter that changes every scroll frame forces
+  // the whole headline block to be re-rasterised on the main thread each
+  // frame, which is exactly when the page can least afford it. The opacity
+  // fade and recede carry the exit on their own.
   const contentRotate = useTransform(eased, [0, 1], [0, -9]);
 
   // The ambient glows and scrim move at their own rates for depth.
@@ -74,14 +77,12 @@ export function Hero() {
       <motion.div
         className="hero-shape -right-[22%] top-[-30%] h-[105vh] w-[85vw] bg-accent-orange/[0.13] lg:w-[68vw]"
         style={{ y: glowY }}
-        animate={{
-          borderRadius: [
-            "58% 42% 47% 53% / 52% 46% 54% 48%",
-            "45% 55% 58% 42% / 47% 55% 45% 53%",
-            "58% 42% 47% 53% / 52% 46% 54% 48%",
-          ],
-          scale: [1, 1.05, 1],
-        }}
+        // Scale only. This blob used to morph its border-radius too, but a
+        // radius change cannot be composited: every frame of the 20s loop
+        // re-rasterised a viewport-sized 110px blur, forever, on every device.
+        // Under that much blur the morph was invisible anyway. Scale is a pure
+        // transform, so the blurred layer is painted once and the GPU moves it.
+        animate={{ scale: [1, 1.05, 1] }}
         transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
       />
@@ -91,14 +92,7 @@ export function Hero() {
       <motion.div
         className="hero-shape -left-[30%] bottom-[-36%] h-[92vh] w-[78vw] bg-[#33465c]/28"
         style={{ y: glowY }}
-        animate={{
-          borderRadius: [
-            "47% 53% 55% 45% / 48% 52% 48% 52%",
-            "56% 44% 43% 57% / 55% 45% 55% 45%",
-            "47% 53% 55% 45% / 48% 52% 48% 52%",
-          ],
-          scale: [1.04, 1, 1.04],
-        }}
+        animate={{ scale: [1.04, 1, 1.04] }}
         transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
       />
@@ -154,7 +148,6 @@ export function Hero() {
             y: contentY,
             opacity: contentOpacity,
             scale: contentScale,
-            filter: contentBlur,
             rotateX: contentRotate,
             transformPerspective: 1400,
             transformOrigin: "center top",
@@ -167,22 +160,17 @@ export function Hero() {
             relevant terms in it.
           */}
           <h1 id="hero-heading">
-            <motion.span
-              className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent-lime"
-              initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            >
+            {/* Above-the-fold entrances are CSS keyframes (globals.css,
+                "Hero entrance"), not Motion: they start as soon as the HTML is
+                parsed instead of waiting for React to hydrate. */}
+            <span className="hero-fade-up flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent-lime">
               {/* Rule that draws itself out from the left, anchoring the eyebrow. */}
-              <motion.span
-                className="inline-block h-px bg-accent-lime/60"
-                initial={{ width: 0 }}
-                animate={{ width: 40 }}
-                transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              <span
+                className="hero-rule inline-block h-px w-10 origin-left bg-accent-lime/60"
                 aria-hidden="true"
               />
               {siteConfig.seo.heroKeyword}
-            </motion.span>
+            </span>
             {/* Real space so the H1 reads "…Pakistan Transform…", not
                 "…PakistanTransform…". Collapses between the two block lines. */}
             {" "}
@@ -190,23 +178,22 @@ export function Hero() {
             <AnimatedHeadline
               as="span"
               text={siteConfig.brand.tagline}
-              delay={0.15}
+              delay={0.1}
+              playOnMount
               className="mt-4 font-display text-5xl leading-none tracking-wide text-white md:text-7xl lg:text-8xl"
             />
           </h1>
 
-          <motion.p
-            className="mt-6 max-w-xl text-lg text-text-secondary"
-            initial={{ opacity: 0, y: 28, filter: "blur(12px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{
-              duration: 1,
-              delay: 0.75,
-              ease: [0.16, 1, 0.3, 1],
-            }}
+          {/* Was a Motion entrance at delay 0.75s + 1s with a blur. This
+              paragraph is a likely LCP element, so every millisecond it spent
+              invisible — including the wait for hydration — counted against
+              the page's largest-paint time. */}
+          <p
+            className="hero-fade-up mt-6 max-w-xl text-lg text-text-secondary"
+            style={{ animationDelay: "0.3s" }}
           >
             {siteConfig.brand.description}
-          </motion.p>
+          </p>
 
           <motion.div
             className="mt-8 flex flex-wrap gap-4"
@@ -215,7 +202,7 @@ export function Hero() {
             variants={{
               hidden: {},
               visible: {
-                transition: { staggerChildren: 0.12, delayChildren: 0.95 },
+                transition: { staggerChildren: 0.1, delayChildren: 0.45 },
               },
             }}
           >
@@ -255,7 +242,7 @@ export function Hero() {
         style={{ opacity: indicatorOpacity }}
         initial={{ y: 24 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.9, delay: 1.4, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.8, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
       >
         <span className="text-[0.65rem] uppercase tracking-[0.3em]">Scroll</span>
         <ChevronDown className="h-8 w-8 animate-bounce-chevron" />

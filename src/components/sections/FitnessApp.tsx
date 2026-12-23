@@ -151,7 +151,7 @@ export function FitnessApp() {
           </div>
 
           {/* Device column */}
-          <Reveal preset="swing" amount={0.2} className="lg:order-last">
+          <Reveal preset="swing" className="lg:order-last">
             <motion.div style={{ y: deviceY }}>
               <AppPreview />
             </motion.div>

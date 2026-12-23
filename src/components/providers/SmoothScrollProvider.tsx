@@ -10,9 +10,9 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
  * takes over.
  *
  * Also publishes normalised scroll velocity to `--scroll-velocity` on the
- * root element, which CSS uses for the subtle page-wide skew during fast
- * flicks, and drives the `is-scrolling` class that suppresses hover-only
- * effects mid-scroll.
+ * `.velocity-skew` elements (the marquee bands), which CSS uses for a subtle
+ * skew during fast flicks, and drives the `is-scrolling` class that
+ * suppresses hover-only effects mid-scroll.
  */
 export function SmoothScrollProvider({
   children,
@@ -25,30 +25,55 @@ export function SmoothScrollProvider({
     if (reducedMotion) return;
 
     const lenis = new Lenis({
-      // Slightly longer than default: the page is animation-heavy, and a
-      // lazier glide gives each section entrance room to actually play.
-      duration: 1.25,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // Lenis's own default. This used to be 0.085 with a 0.9 wheel
+      // multiplier, which made the page trail noticeably behind the wheel:
+      // the "lazy" feel visitors noticed. (A `duration` was also set; Lenis
+      // ignores it whenever `lerp` is given, so it is gone.)
+      lerp: 0.1,
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.6,
-      lerp: 0.085,
+      wheelMultiplier: 1,
+      // Touch is left native (Lenis's default `syncTouch: false`), so this
+      // only affects the rare synced-touch path.
+      touchMultiplier: 1.2,
     });
 
     const root = document.documentElement;
     let idleTimer: ReturnType<typeof setTimeout> | undefined;
+    let scrolling = false;
+    let lastVelocity = "0";
+
+    /**
+     * The velocity is written onto the few elements that read it, not onto
+     * <html>. A custom property on the root is inherited by every element in
+     * the document, so changing it each frame invalidated style for the whole
+     * page on every scroll tick — for the sake of two marquee bands.
+     */
+    const setVelocity = (value: string) => {
+      if (value === lastVelocity) return;
+      lastVelocity = value;
+      document
+        .querySelectorAll<HTMLElement>(".velocity-skew")
+        .forEach((node) => node.style.setProperty("--scroll-velocity", value));
+    };
 
     const onScroll = ({ velocity }: { velocity: number }) => {
       // Clamp hard — an unbounded velocity would shear the page apart on a
-      // trackpad fling.
+      // trackpad fling. Two decimals is finer than a 1.2deg skew can show.
       const clamped = Math.max(-1, Math.min(1, velocity / 45));
-      root.style.setProperty("--scroll-velocity", clamped.toFixed(4));
+      setVelocity(clamped.toFixed(2));
 
-      root.classList.add("is-scrolling");
+      // Only touch the class on the transition. Re-adding it every frame
+      // still counts as an attribute write: it re-ran style invalidation and
+      // woke the modal MutationObserver below on every single scroll frame.
+      if (!scrolling) {
+        scrolling = true;
+        root.classList.add("is-scrolling");
+      }
       if (idleTimer) clearTimeout(idleTimer);
       idleTimer = setTimeout(() => {
+        scrolling = false;
         root.classList.remove("is-scrolling");
-        root.style.setProperty("--scroll-velocity", "0");
+        setVelocity("0");
       }, 140);
     };
 
@@ -113,8 +138,12 @@ export function SmoothScrollProvider({
     // Lenis, which drives scroll from its own rAF loop and would keep moving
     // the page behind an open dialog. The Modal toggles `.modal-open` on the
     // root element; mirror that into Lenis's own stop/start.
+    let modalOpen = false;
     const modalObserver = new MutationObserver(() => {
-      if (root.classList.contains("modal-open")) lenis.stop();
+      const open = root.classList.contains("modal-open");
+      if (open === modalOpen) return;
+      modalOpen = open;
+      if (open) lenis.stop();
       else lenis.start();
     });
     modalObserver.observe(root, {
@@ -143,7 +172,7 @@ export function SmoothScrollProvider({
       cancelAnimationFrame(frame);
       lenis.destroy();
       root.classList.remove("is-scrolling");
-      root.style.removeProperty("--scroll-velocity");
+      setVelocity("0");
     };
   }, [reducedMotion]);
 

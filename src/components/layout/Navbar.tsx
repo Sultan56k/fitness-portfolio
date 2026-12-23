@@ -41,7 +41,10 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-50 border-b transition-colors duration-300",
         isScrolled
-          ? "border-white/8 bg-bg-primary/95 backdrop-blur-md"
+          // Solid-enough fill, no backdrop-blur: a sticky header that blurs
+          // the content scrolling beneath it re-blurs on every scroll frame,
+          // and at 95% opacity the blur was not visible anyway.
+          ? "border-white/8 bg-bg-primary/95"
           : "border-transparent bg-transparent",
       )}
     >
@@ -126,7 +129,7 @@ export function Navbar() {
       <div
         id="mobile-menu"
         className={cn(
-          "fixed inset-0 z-40 flex flex-col bg-bg-primary/98 backdrop-blur-lg transition-all duration-300 lg:hidden",
+          "fixed inset-0 z-40 flex flex-col bg-bg-primary/98 transition-all duration-300 lg:hidden",
           isOpen
             ? "visible opacity-100"
             : "invisible opacity-0 pointer-events-none",

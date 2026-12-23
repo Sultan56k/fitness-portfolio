@@ -58,7 +58,7 @@ export function Parallax({
 }
 
 /**
- * Scroll-linked scale + fade + blur envelope. The child grows into place as
+ * Scroll-linked scale + fade envelope. The child grows into place as
  * it enters and eases back out as it leaves, which is what makes a long page
  * feel like a sequence of scenes rather than a flat scroll.
  */
@@ -69,14 +69,11 @@ export function ScrollScene({
   from = 0.86,
   /** Fade the edges of the pass as well as scaling them. */
   fade = true,
-  /** Blur the element at the extremes. */
-  blur = false,
 }: {
   children: React.ReactNode;
   className?: string;
   from?: number;
   fade?: boolean;
-  blur?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -95,11 +92,9 @@ export function ScrollScene({
     [0, 0.25, 0.75, 1],
     [0.25, 1, 1, 0.25],
   );
-  const filter = useTransform(
-    scrollYProgress,
-    [0, 0.3, 0.7, 1],
-    ["blur(8px)", "blur(0px)", "blur(0px)", "blur(8px)"],
-  );
+  // There was a scroll-linked blur here too. A filter that changes on every
+  // scroll frame re-rasterises the whole wrapped block each frame — for the
+  // Expertise section that was the entire section, on every scroll tick.
 
   if (reducedMotion) {
     return <div className={cn(className)}>{children}</div>;
@@ -112,7 +107,6 @@ export function ScrollScene({
       style={{
         scale,
         ...(fade ? { opacity } : {}),
-        ...(blur ? { filter } : {}),
       }}
     >
       {children}

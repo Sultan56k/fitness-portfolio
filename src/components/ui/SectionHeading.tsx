@@ -14,8 +14,8 @@ interface SectionHeadingProps {
 }
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
-  visible: { opacity: 1, y: 0, filter: "blur(0px)" },
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0 },
 };
 
 export function SectionHeading({
@@ -37,7 +37,7 @@ export function SectionHeading({
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.5 }}
+          viewport={{ once: true, amount: "some", margin: "0px 0px -8% 0px" }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
           {/* Rule draws out from the label, echoing the hero eyebrow. */}
@@ -45,7 +45,7 @@ export function SectionHeading({
             className="inline-block h-px bg-accent-lime/60"
             initial={{ width: 0 }}
             whileInView={{ width: 32 }}
-            viewport={{ once: true, amount: 0.5 }}
+            viewport={{ once: true, amount: "some", margin: "0px 0px -8% 0px" }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             aria-hidden="true"
           />
@@ -74,7 +74,7 @@ export function SectionHeading({
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.5 }}
+          viewport={{ once: true, amount: "some", margin: "0px 0px -8% 0px" }}
           transition={{
             duration: 0.6,
             delay: 0.25,

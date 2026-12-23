@@ -14,9 +14,10 @@ interface TextRevealProps {
 }
 
 /**
- * Per-character blur reveal. Each glyph resolves out of a blur while rising
- * slightly, producing a "developing" effect that reads well on short,
- * high-emphasis lines.
+ * Per-character reveal. Each glyph fades in while rising slightly, which
+ * reads well on short, high-emphasis lines. (It used to resolve out of a blur
+ * too; animated blur repaints on the main thread every frame, and here that
+ * was once per character.)
  *
  * The full string stays in the a11y tree via aria-label; the animated spans
  * are hidden, so screen readers get one clean sentence rather than a stream
@@ -59,10 +60,9 @@ export function TextReveal({
               key={`${char}-${charIndex}`}
               className="inline-block"
               variants={{
-                hidden: { opacity: 0, filter: "blur(10px)", y: 18 },
+                hidden: { opacity: 0, y: 18 },
                 visible: {
                   opacity: 1,
-                  filter: "blur(0px)",
                   y: 0,
                   transition: { duration: 0.7, ease: [...EASE_OUT_EXPO] },
                 },

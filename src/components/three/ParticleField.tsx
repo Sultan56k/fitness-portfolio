@@ -28,8 +28,11 @@ export function ParticleField({
     const col = new Float32Array(count * 3);
     const radii = new Float32Array(count);
     const dirs = new Float32Array(count * 3);
-    const lime = { r: 0.22, g: 1, b: 0.08 };
-    const cyan = { r: 0, g: 0.83, b: 1 };
+    // Palette v3: a warm amber (#ffa45c) blending into pale sand (#ffd9a0),
+    // matching the hero's heated-metal backdrop. These were still the pre-v3
+    // neon lime and cyan, which read as green/teal specks against the orange.
+    const amber = { r: 1, g: 0.643, b: 0.361 };
+    const sand = { r: 1, g: 0.851, b: 0.627 };
 
     for (let i = 0; i < count; i++) {
       const radius = 1.8 + Math.random() * 2.5;
@@ -50,9 +53,9 @@ export function ParticleField({
       pos[i * 3 + 2] = z * radius;
 
       const mix = Math.random();
-      col[i * 3] = lime.r * mix + cyan.r * (1 - mix);
-      col[i * 3 + 1] = lime.g * mix + cyan.g * (1 - mix);
-      col[i * 3 + 2] = lime.b * mix + cyan.b * (1 - mix);
+      col[i * 3] = amber.r * mix + sand.r * (1 - mix);
+      col[i * 3 + 1] = amber.g * mix + sand.g * (1 - mix);
+      col[i * 3 + 2] = amber.b * mix + sand.b * (1 - mix);
     }
 
     return { positions: pos, colors: col, restRadii: radii, directions: dirs };

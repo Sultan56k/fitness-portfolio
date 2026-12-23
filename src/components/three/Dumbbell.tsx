@@ -1,8 +1,14 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Group, MathUtils } from "three";
+import {
+  Group,
+  InstancedMesh,
+  MathUtils,
+  MeshStandardMaterial,
+  Object3D,
+} from "three";
 
 interface DumbbellProps {
   reducedMotion?: boolean;
@@ -42,20 +48,52 @@ function easeOutCubic(t: number) {
 }
 
 /**
+ * One material instance per surface finish, shared by every mesh that uses
+ * it. Declaring `<meshStandardMaterial>` inline on each mesh created ~70
+ * separate materials for what is really five finishes; sharing them lets the
+ * renderer skip redundant state changes between draws.
+ */
+function useDumbbellMaterials() {
+  const materials = useMemo(
+    () => ({
+      chrome: new MeshStandardMaterial({ color: CHROME, metalness: 1, roughness: 0.14 }),
+      chromeTrim: new MeshStandardMaterial({ color: CHROME, metalness: 1, roughness: 0.12 }),
+      steel: new MeshStandardMaterial({ color: STEEL_DARK, metalness: 1, roughness: 0.24 }),
+      knurl: new MeshStandardMaterial({ color: STEEL_DARK, metalness: 1, roughness: 0.42 }),
+      rubber: new MeshStandardMaterial({ color: RUBBER, metalness: 0.05, roughness: 0.72 }),
+      rubberEdge: new MeshStandardMaterial({ color: RUBBER_EDGE, metalness: 0.08, roughness: 0.66 }),
+    }),
+    [],
+  );
+
+  useEffect(
+    () => () => Object.values(materials).forEach((material) => material.dispose()),
+    [materials],
+  );
+
+  return materials;
+}
+
+type DumbbellMaterials = ReturnType<typeof useDumbbellMaterials>;
+
+/**
  * One rubber-coated hex-ish plate stack. Real loadable dumbbells step down in
  * radius outward and are dominated by one large plate, not three equal discs —
  * the old 0.72/0.6/0.46 triple stack is what gave it a toy silhouette.
  */
-function PlateStack({ side }: { side: 1 | -1 }) {
-  const plates = useMemo(
-    () => [
-      // Main mass: wide rubber-coated plate.
-      { offset: 0.66, radius: 0.78, width: 0.26, color: RUBBER, rough: 0.72, metal: 0.05 },
-      // Secondary, slightly proud of the main plate.
-      { offset: 0.9, radius: 0.66, width: 0.2, color: RUBBER_EDGE, rough: 0.66, metal: 0.08 },
-    ],
-    [],
-  );
+function PlateStack({
+  side,
+  materials,
+}: {
+  side: 1 | -1;
+  materials: DumbbellMaterials;
+}) {
+  const plates = [
+    // Main mass: wide rubber-coated plate.
+    { offset: 0.66, radius: 0.78, width: 0.26, material: materials.rubber },
+    // Secondary, slightly proud of the main plate.
+    { offset: 0.9, radius: 0.66, width: 0.2, material: materials.rubberEdge },
+  ];
 
   return (
     <group>
@@ -65,26 +103,17 @@ function PlateStack({ side }: { side: 1 | -1 }) {
           position={[side * plate.offset, 0, 0]}
           rotation={[0, 0, Math.PI / 2]}
         >
-          <mesh castShadow receiveShadow>
+          <mesh castShadow receiveShadow material={plate.material}>
             <cylinderGeometry
-              args={[plate.radius, plate.radius, plate.width, 64]}
-            />
-            <meshStandardMaterial
-              color={plate.color}
-              metalness={plate.metal}
-              roughness={plate.rough}
+              args={[plate.radius, plate.radius, plate.width, 56]}
             />
           </mesh>
 
           {/* Chrome trim ring at the plate edge. A real highlight from a real
-              reflection, not an emissive fake. */}
-          <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-            <torusGeometry args={[plate.radius - 0.008, 0.026, 16, 96]} />
-            <meshStandardMaterial
-              color={CHROME}
-              metalness={1}
-              roughness={0.12}
-            />
+              reflection, not an emissive fake. Casts no shadow: a 0.026-unit
+              tube's shadow is invisible, but still cost a shadow-pass draw. */}
+          <mesh rotation={[Math.PI / 2, 0, 0]} material={materials.chromeTrim}>
+            <torusGeometry args={[plate.radius - 0.008, 0.026, 12, 72]} />
           </mesh>
         </group>
       ))}
@@ -94,9 +123,9 @@ function PlateStack({ side }: { side: 1 | -1 }) {
         position={[side * 0.46, 0, 0]}
         rotation={[0, 0, Math.PI / 2]}
         castShadow
+        material={materials.chrome}
       >
         <cylinderGeometry args={[0.24, 0.28, 0.14, 48]} />
-        <meshStandardMaterial color={CHROME} metalness={1} roughness={0.16} />
       </mesh>
 
       {/* Outer end cap, slightly domed. */}
@@ -104,13 +133,9 @@ function PlateStack({ side }: { side: 1 | -1 }) {
         position={[side * 1.02, 0, 0]}
         rotation={[0, 0, Math.PI / 2]}
         castShadow
+        material={materials.steel}
       >
         <cylinderGeometry args={[0.3, 0.34, 0.09, 48]} />
-        <meshStandardMaterial
-          color={STEEL_DARK}
-          metalness={1}
-          roughness={0.24}
-        />
       </mesh>
     </group>
   );
@@ -120,35 +145,38 @@ function PlateStack({ side }: { side: 1 | -1 }) {
  * Knurled grip. Modelled as a dense ring of fine ridges around the bar — at
  * hero scale the cross-hatch actually reads, and catching light along each
  * ridge is what makes the grip look machined rather than smooth-shaded.
+ *
+ * Drawn as ONE instanced mesh. It used to be 56 separate meshes, each with its
+ * own material and each casting a shadow: 112 draw calls a frame, every frame,
+ * for the grip alone — more than the rest of the scene put together. The
+ * ridges also no longer cast shadows; a 9mm-wide box's shadow on a bar it is
+ * glued to is not something anyone can see.
  */
-function Knurling() {
-  const ridges = useMemo(() => {
-    const items: { angle: number }[] = [];
-    const count = 56;
-    for (let i = 0; i < count; i++) {
-      items.push({ angle: (i / count) * Math.PI * 2 });
+const KNURL_COUNT = 56;
+
+function Knurling({ material }: { material: MeshStandardMaterial }) {
+  const ref = useRef<InstancedMesh>(null);
+
+  useLayoutEffect(() => {
+    const mesh = ref.current;
+    if (!mesh) return;
+
+    const dummy = new Object3D();
+    for (let i = 0; i < KNURL_COUNT; i++) {
+      const angle = (i / KNURL_COUNT) * Math.PI * 2;
+      dummy.position.set(0, Math.sin(angle) * 0.129, Math.cos(angle) * 0.129);
+      dummy.rotation.set(angle, 0, Math.PI / 2);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
     }
-    return items;
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere();
   }, []);
 
   return (
-    <group>
-      {ridges.map(({ angle }) => (
-        <mesh
-          key={angle}
-          position={[0, Math.sin(angle) * 0.129, Math.cos(angle) * 0.129]}
-          rotation={[angle, 0, Math.PI / 2]}
-          castShadow
-        >
-          <boxGeometry args={[0.009, 0.66, 0.016]} />
-          <meshStandardMaterial
-            color={STEEL_DARK}
-            metalness={1}
-            roughness={0.42}
-          />
-        </mesh>
-      ))}
-    </group>
+    <instancedMesh ref={ref} args={[undefined, material, KNURL_COUNT]}>
+      <boxGeometry args={[0.009, 0.66, 0.016]} />
+    </instancedMesh>
   );
 }
 
@@ -157,6 +185,7 @@ export function Dumbbell({ reducedMotion = false, onSettled }: DumbbellProps) {
   const flightTime = useRef(0);
   const idleTime = useRef(0);
   const settled = useRef(false);
+  const materials = useDumbbellMaterials();
 
   useFrame((_, rawDelta) => {
     const outer = outerRef.current;
@@ -220,14 +249,18 @@ export function Dumbbell({ reducedMotion = false, onSettled }: DumbbellProps) {
     <group ref={outerRef} position={[0, ENTRY_OFFSET.y, 0]} scale={0.86}>
       {/* Bar. Longer and thinner than before so the silhouette reads as a
           real loadable dumbbell rather than a stubby toy. */}
-      <mesh rotation={[0, 0, Math.PI / 2]} castShadow receiveShadow>
+      <mesh
+        rotation={[0, 0, Math.PI / 2]}
+        castShadow
+        receiveShadow
+        material={materials.chrome}
+      >
         <cylinderGeometry args={[0.125, 0.125, 2.05, 48]} />
-        <meshStandardMaterial color={CHROME} metalness={1} roughness={0.14} />
       </mesh>
 
-      <Knurling />
-      <PlateStack side={1} />
-      <PlateStack side={-1} />
+      <Knurling material={materials.knurl} />
+      <PlateStack side={1} materials={materials} />
+      <PlateStack side={-1} materials={materials} />
     </group>
   );
 }

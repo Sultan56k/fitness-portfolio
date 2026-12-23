@@ -262,14 +262,16 @@ export default function RootLayout({
           href="/blog/rss.xml"
         />
         {/* Warms the connection to the GA endpoint, which is requested only
-            after hydration and would otherwise pay full DNS+TLS then. */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        {/* Warms the connection to the font CDN before the CSS asks for it. */}
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
+            after hydration and would otherwise pay full DNS+TLS then. Only
+            when GA is actually configured — an unused preconnect still costs
+            a DNS lookup and TLS handshake on every page load.
+
+            There is deliberately no preconnect to fonts.gstatic.com: next/font
+            downloads the fonts at build time and serves them from this
+            domain, so that connection was opened and never used. */}
+        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+          <link rel="preconnect" href="https://www.googletagmanager.com" />
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}

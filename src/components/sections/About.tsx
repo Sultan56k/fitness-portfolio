@@ -51,7 +51,7 @@ export function About() {
       />
 
       <div className="section-container relative z-10 grid gap-12 lg:grid-cols-2 lg:items-center">
-        <Reveal preset="swing" amount={0.25}>
+        <Reveal preset="swing">
           <motion.div style={{ y: imageY, scale: imageScale }}>
             <TiltCard max={7} lift={18}>
               <Card
